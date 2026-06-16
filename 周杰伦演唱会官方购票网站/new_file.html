@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周杰伦演唱会 - 官方购票</title>
+    <link href="./css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./css/bootstrap-icons.css">
+    <style>
+        :root {
+            --main-color: #dc3545;
+            --main-hover: #bb2d3b;
+        }
+
+        html { scroll-behavior: smooth; font-size: 14px; }
+        body {
+            margin: 0; display: flex; flex-direction: column; min-height: 100vh;
+            color: #333; font-family: "Microsoft Yahei", sans-serif; background: #f9f9f9;
+        }
+
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        #navbar { z-index: 999; height: 70px; line-height: 70px; }
+        .nav-link { position: relative; padding: 0 1rem; transition: all 0.2s; }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+            width: 0; height: 3px; background: var(--main-color); transition: width 0.3s;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 80%; }
+
+        .hero {
+            position: relative; width: 100%; height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.85)), url("./img/首页.jpg") center/cover no-repeat fixed;
+            display: flex; align-items: center; justify-content: center; color: #fff; text-align: center;
+            margin-top: -70px; padding-top: 70px;
+        }
+        .countdown-box {
+            background: rgba(220, 53, 69, 0.85); max-width: 700px; margin: 0 auto;
+            backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.2);
+        }
+        .artist-card { transition: 0.3s; overflow: hidden; height: 100%; }
+        .artist-card:hover { transform: translateY(-8px); }
+        .artist-img { height: 280px; object-fit: cover; transition: 0.3s; }
+        .artist-card:hover .artist-img { transform: scale(1.05); }
+        .section-title { position: relative; padding-bottom: 1rem; margin-bottom: 2.5rem; }
+        .section-title::after {
+            content: ''; width: 60px; height: 4px; background: var(--main-color);
+            position: absolute; bottom: 0; left: 0; border-radius: 2px;
+        }
+        .long-img { transition: 0.3s; }
+        .long-img:hover { transform: translateY(-5px); }
+
+        /* 统一按钮样式 */
+        .date-btn,
+        .ticket-btn {
+            transition: all 0.3s ease;
+            border: 1px solid #ced4da;
+        }
+        .date-btn:hover,
+        .ticket-btn:hover {
+            border-color: var(--main-color);
+            background-color: #fff4f0;
+            color: var(--main-color);
+        }
+        .date-btn.active,
+        .ticket-btn.active {
+            background-color: var(--main-color) !important;
+            color: white !important;
+            border-color: var(--main-color) !important;
+            transform: scale(1.03);
+            z-index: 1;
+        }
+        .ticket-btn.active .text-danger {
+            color: white !important;
+        }
+
+        /* 回到顶部按钮 */
+        .scroll-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 99;
+            display: none;
+        }
+    </style>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#navMenu" data-bs-offset="75" data-bs-smooth-scroll="true">
+
+<nav id="navbar" class="navbar navbar-expand-md navbar-dark bg-dark fixed-top px-4 shadow">
+    <div class="container">
+        <a class="navbar-brand fw-bold text-white" href="#">周杰伦演唱会</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+            <ul class="navbar-nav ms-auto gap-1 gap-md-3">
+                <li class="nav-item"><a class="nav-link active" href="#home">首页</a></li>
+                <li class="nav-item"><a class="nav-link" href="#artists">艺人阵容</a></li>
+                <li class="nav-item"><a class="nav-link" href="#schedule">演出时间</a></li>
+                <li class="nav-item"><a class="nav-link" href="#stars">演出介绍</a></li>
+                <li class="nav-item"><a class="nav-link" href="#info">演出须知</a></li>
+                <li class="nav-item"><a class="nav-link" href="#buy">立即购票</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+    <div class="container px-3">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-8">
+                <h1 class="fw-bold mb-4">【温州】蜗牛 温州 嘉年华<br>2026周杰伦世界巡回演唱会</h1>
+                <p class="lead mb-5">超强阵容 · 震撼舞台 · 限时购票</p>
+                <div class="countdown-box rounded-4 p-4 p-md-5 shadow-lg">
+                    <h3 class="mb-0" id="countdown">倒计时加载中...</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="artists" class="py-5 bg-white">
+    <div class="container">
+        <h2 class="section-title">艺人阵容</h2>
+        <div class="row g-4">
+            <div class="col-12 col-sm-6 col-md-6 col-lg-3">
+                <div class="card artist-card h-100 rounded-3 shadow border-0">
+                    <img src="./img/周杰伦.jpg" class="card-img-top artist-img rounded-top-3" alt="周杰伦" loading="lazy">
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">周杰伦</h5>
+                        <p class="text-muted">华语乐坛天王 / 主唱</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 text-center pb-3">
+                        <a href="https://baike.baidu.com/item/周杰伦" class="btn btn-sm btn-danger rounded-3">查看详细</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6 col-lg-3">
+                <div class="card artist-card h-100 rounded-3 shadow border-0">
+                    <img src="./img/刘耕宏.jpg" class="card-img-top artist-img rounded-top-3" alt="刘耕宏" loading="lazy">
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">刘耕宏</h5>
+                        <p class="text-muted">中国台湾男歌手、演员、健身主播</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 text-center pb-3">
+                        <a href="https://baike.baidu.com/item/刘耕宏" class="btn btn-sm btn-danger rounded-3">查看详细</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6 col-lg-3">
+                <div class="card artist-card h-100 rounded-3 shadow border-0">
+                    <img src="./img/曹杨.jpg" class="card-img-top artist-img rounded-top-3" alt="曹杨" loading="lazy">
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">曹杨</h5>
+                        <p class="text-muted">中国内地戏剧男演员、流行乐歌手</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 text-center pb-3">
+                        <a href="https://baike.baidu.com/item/曹杨" class="btn btn-sm btn-danger rounded-3">查看详细</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6 col-lg-3">
+                <div class="card artist-card h-100 rounded-3 shadow border-0">
+                    <img src="./img/柯有纶.jpg" class="card-img-top artist-img rounded-top-3" alt="柯有纶" loading="lazy">
+                    <div class="card-body text-center">
+                        <h5 class="card-title fw-bold">柯有纶</h5>
+                        <p class="text-muted">中国台湾男演员、歌手</p>
+                    </div>
+                    <div class="card-footer bg-transparent border-0 text-center pb-3">
+                        <a href="https://baike.baidu.com/item/柯有纶" class="btn btn-sm btn-danger rounded-3">查看详细</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="schedule" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title">演出时间表</h2>
+        <div class="table-responsive">
+            <table class="table table-hover table-striped text-center align-middle">
+                <thead class="bg-danger text-white">
+                    <tr><th>日期</th><th>演出艺人</th><th>地点</th><th>时间</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>2026-05-15</td><td>周杰伦</td><td>温州奥体中心主体育场</td><td>19:20-22:00</td></tr>
+                    <tr><td>2026-05-16</td><td>周杰伦</td><td>温州奥体中心主体育场</td><td>19:20-22:00</td></tr>
+                    <tr><td>2026-05-17</td><td>周杰伦</td><td>温州奥体中心主体育场</td><td>19:20-22:00</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section id="stars" class="py-5 bg-white">
+    <div class="container">
+        <h2 class="section-title">演出介绍</h2>
+        <div class="row g-4">
+            <div class="col-12"><img class="long-img rounded-3 shadow-sm w-100" src="./img/详细1.jpg" alt="详细1" loading="lazy"></div>
+            <div class="col-12"><img class="long-img rounded-3 shadow-sm w-100" src="./img/详细2.jpg" alt="详细2" loading="lazy"></div>
+            <div class="col-12"><img class="long-img rounded-3 shadow-sm w-100" src="./img/详细3.jpg" alt="详细3" loading="lazy"></div>
+            <div class="col-12"><img class="long-img rounded-3 shadow-sm w-100" src="./img/详细4.jpg" alt="详细4" loading="lazy"></div>
+        </div>
+    </div>
+</section>
+
+<section id="info" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title mb-5">演出须知</h2>
+        <div class="row g-4">
+            <div class="col-lg-6">
+                <div class="card h-100 rounded-3 shadow border-0">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="card-title"><i class="bi bi-megaphone-fill me-2"></i>观演须知</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <ul class="list-group list-group-flush lh-lg">
+                            <li class="list-group-item px-0"><i class="bi bi-check-circle-fill text-danger me-2"></i><strong>演出时长：</strong>120分钟</li>
+                            <li class="list-group-item px-0"><i class="bi bi-check-circle-fill text-danger me-2"></i><strong>入场时间：</strong>演出前120分钟</li>
+                            <li class="list-group-item px-0"><i class="bi bi-check-circle-fill text-danger me-2"></i><strong>最低曲目：</strong>20首</li>
+                            <li class="list-group-item px-0"><i class="bi bi-check-circle-fill text-danger me-2"></i><strong>主要演员：</strong>周杰伦</li>
+                            <li class="list-group-item px-0"><i class="bi bi-check-circle-fill text-danger me-2"></i><strong>禁止携带：</strong>食品、饮料、相机</li>
+                            <li class="list-group-item px-0"><i class="bi bi-check-circle-fill text-danger me-2"></i><strong>寄存说明：</strong>无寄存处</li>
+                            <li class="list-group-item px-0"><i class="bi bi-check-circle-fill text-danger me-2"></i><strong>可售门票：</strong>72600 张</li>
+                        </ul>
+                        <div class="alert alert-danger mt-4 rounded-3 mb-0">
+                            <i class="bi bi-exclamation-triangle-fill me-1"></i>身体不适者请勿购票观演
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card h-100 rounded-3 shadow border-0">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="card-title"><i class="bi bi-ticket-fill me-2"></i>购票须知</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <ul class="list-group list-group-flush lh-lg">
+                            <li class="list-group-item px-0"><i class="bi bi-check-circle-fill text-danger me-2"></i>限购：每人每场1张，最多2张</li>
+                            <li class="list-group-item px-0"><i class="bi bi-check-circle-fill text-danger me-2"></i>实名购票，一票一证</li>
+                            <li class="list-group-item px-0"><i class="bi bi-check-circle-fill text-danger me-2"></i>儿童一律凭票入场</li>
+                            <li class="list-group-item px-0"><i class="bi bi-check-circle-fill text-danger me-2"></i>支持电子发票</li>
+                            <li class="list-group-item px-0"><i class="bi bi-check-circle-fill text-danger me-2"></i>异常订单将自动取消</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 座位图模态框 -->
+<div class="modal fade" id="seatModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content rounded-3 shadow-lg">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">座位图</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-0">
+        <img src="./img/座位图.jpg" class="img-fluid w-100" alt="座位图" loading="lazy">
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 购票模态框 -->
+<div class="modal fade" id="buyModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content rounded-3 shadow-lg">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title">确认购票信息</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body p-4">
+        <form id="buyForm">
+          <div class="mb-3">
+            <label class="form-label">联系手机号</label>
+            <input type="tel" id="phone" class="form-control form-control-lg rounded-3" placeholder="手机号">
+            <div class="invalid-feedback">请输入正确的11位手机号</div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label">演出日期</label>
+              <select id="modalDate" class="form-select form-select-lg rounded-3" disabled>
+                <option>2026-05-15（周五）</option>
+                <option>2026-05-16（周六）</option>
+                <option>2026-05-17（周日）</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">票档</label>
+              <select id="modalTicket" class="form-select form-select-lg rounded-3" disabled>
+                <option>内场 2380元</option><option>内场 2080元</option><option>内场 1880元</option>
+                <option>看台 1380元</option><option>看台 1080元</option><option>看台 780元</option>
+                <option>大屏观演区 580元</option>
+              </select>
+            </div>
+          </div>
+          <div class="border-top pt-3 mt-4">
+            <div class="d-flex justify-content-between mb-3">
+              <h6 class="fw-bold mb-0">实名观演人</h6>
+              <button type="button" id="addUserBtn" class="btn btn-outline-danger btn-sm rounded-3">+ 添加</button>
+            </div>
+            <div class="card border rounded-3 p-3 mb-3">
+              <p class="fw-bold text-danger mb-2">观演人 1</p>
+              <div class="mb-2">
+                <label class="form-label small">姓名</label>
+                <input type="text" id="name1" class="form-control rounded-3" placeholder="真实姓名">
+                <div class="invalid-feedback">请输入真实姓名</div>
+              </div>
+              <div class="row g-2">
+                <div class="col-5">
+                  <label class="form-label small">证件</label>
+                  <select class="form-select rounded-3"><option>身份证</option></select>
+                </div>
+                <div class="col-7">
+                  <label class="form-label small">证件号</label>
+                  <input type="text" id="id1" class="form-control rounded-3" placeholder="身份证号">
+                  <div class="invalid-feedback">请输入18位身份证号</div>
+                </div>
+              </div>
+            </div>
+            <div id="secondUser" class="card border rounded-3 p-3 d-none">
+              <div class="d-flex justify-content-between">
+                <p class="fw-bold text-danger mb-2">观演人 2</p>
+                <button type="button" id="delUserBtn" class="btn btn-link text-danger p-0">删除</button>
+              </div>
+              <div class="mb-2">
+                <label class="form-label small">姓名</label>
+                <input type="text" id="name2" class="form-control rounded-3" placeholder="真实姓名">
+                <div class="invalid-feedback">请输入真实姓名</div>
+              </div>
+              <div class="row g-2">
+                <div class="col-5">
+                  <label class="form-label small">证件</label>
+                  <select class="form-select rounded-3"><option>身份证</option></select>
+                </div>
+                <div class="col-7">
+                  <label class="form-label small">证件号</label>
+                  <input type="text" id="id2" class="form-control rounded-3" placeholder="身份证号">
+                  <div class="invalid-feedback">请输入18位身份证号</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="submitBtn" class="btn btn-danger px-4 rounded-3">提交订单</button>
+        <button type="button" class="btn btn-secondary rounded-3" data-bs-dismiss="modal">关闭</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="buy" class="py-5 bg-white">
+  <div class="container">
+    <h2 class="section-title mb-5">立即购票</h2>
+
+    <!-- 已选信息显示 -->
+    <div id="selectedInfo" class="alert alert-info rounded-3 mb-4 d-none">
+      <h6 class="mb-1 fw-bold">✅ 已选信息</h6>
+      <p id="showDate" class="mb-0 small">日期：未选择</p>
+      <p id="showTicket" class="mb-0 small">票价：未选择</p>
+      <p id="showTotal" class="mb-0 small fw-bold text-danger">总价：0 元</p>
+    </div>
+
+    <div class="mb-5">
+      <h6 class="text-secondary mb-3">选择日期</h6>
+      <div class="d-flex flex-wrap gap-2 w-100" role="group">
+        <button type="button" class="btn btn-outline-danger date-btn rounded-3 flex-fill py-2">2026-05-15 周五</button>
+        <button type="button" class="btn btn-outline-danger date-btn rounded-3 flex-fill py-2">2026-05-16 周六</button>
+        <button type="button" class="btn btn-outline-danger date-btn rounded-3 flex-fill py-2">2026-05-17 周日</button>
+      </div>
+    </div>
+
+    <div class="mb-5">
+      <h6 class="text-secondary mb-3">选择票档</h6>
+      <div class="d-flex flex-wrap gap-3 w-100" role="group">
+        <button type="button" class="btn btn-outline-danger ticket-btn rounded-3 p-3 text-center col-6 col-md-3">
+          <div class="fw-bold">内场</div><div class="text-danger fs-5">¥2380</div>
+        </button>
+        <button type="button" class="btn btn-outline-danger ticket-btn rounded-3 p-3 text-center col-6 col-md-3">
+          <div class="fw-bold">内场</div><div class="text-danger fs-5">¥2080</div>
+        </button>
+        <button type="button" class="btn btn-outline-danger ticket-btn rounded-3 p-3 text-center col-6 col-md-3">
+          <div class="fw-bold">内场</div><div class="text-danger fs-5">¥1880</div>
+        </button>
+        <button type="button" class="btn btn-outline-danger ticket-btn rounded-3 p-3 text-center col-6 col-md-3">
+          <div class="fw-bold">看台</div><div class="text-danger fs-5">¥1380</div>
+        </button>
+        <button type="button" class="btn btn-outline-danger ticket-btn rounded-3 p-3 text-center col-6 col-md-3">
+          <div class="fw-bold">看台</div><div class="text-danger fs-5">¥1080</div>
+        </button>
+        <button type="button" class="btn btn-outline-danger ticket-btn rounded-3 p-3 text-center col-6 col-md-3">
+          <div class="fw-bold">看台</div><div class="text-danger fs-5">¥780</div>
+        </button>
+        <button type="button" class="btn btn-outline-danger ticket-btn rounded-3 p-3 text-center col-6 col-md-3">
+          <div class="fw-bold">大屏区</div><div class="text-danger fs-5">¥580</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="mb-5 text-center">
+      <button class="btn btn-outline-danger rounded-3 px-4 py-2" data-bs-toggle="modal" data-bs-target="#seatModal">
+        <i class="bi bi-chair me-2"></i>查看座位图
+      </button>
+    </div>
+
+    <div class="text-center">
+      <button id="openModalBtn" class="btn btn-danger btn-lg rounded-pill px-5 py-3 shadow" data-bs-toggle="modal" data-bs-target="#buyModal" disabled>确认购买</button>
+    </div>
+  </div>
+</section>
+
+<!-- 回到顶部按钮 -->
+<button id="scrollTop" class="btn btn-danger rounded-circle scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <i class="bi bi-arrow-up"></i>
+</button>
+
+<footer class="py-4 mt-5 bg-dark text-white text-center">
+    <div class="container">
+        <p class="mb-2"><i class="bi bi-c-circle me-1"></i> 2026 周杰伦演唱会官方票务</p>
+        <p class="small">购票请以官方渠道为准 | 隐私政策 | 用户协议</p>
+    </div>
+</footer>
+
+<script src="./js/bootstrap.bundle.min.js"></script>
+<script>
+// DOM 元素
+const addUserBtn = document.getElementById('addUserBtn');
+const delUserBtn = document.getElementById('delUserBtn');
+const secondUser = document.getElementById('secondUser');
+const dateBtns = document.querySelectorAll('.date-btn');
+const ticketBtns = document.querySelectorAll('.ticket-btn');
+const openModalBtn = document.getElementById('openModalBtn');
+const modalDate = document.getElementById('modalDate');
+const modalTicket = document.getElementById('modalTicket');
+const submitBtn = document.getElementById('submitBtn');
+const scrollTopBtn = document.getElementById('scrollTop');
+const selectedInfo = document.getElementById('selectedInfo');
+const showDate = document.getElementById('showDate');
+const showTicket = document.getElementById('showTicket');
+const showTotal = document.getElementById('showTotal');
+
+let selectedDate = '', selectedTicket = '', selectedPrice = 0;
+
+// 观演人添加/删除
+addUserBtn.addEventListener('click', () => {
+  secondUser.classList.remove('d-none');
+  addUserBtn.disabled = true;
+});
+
+delUserBtn.addEventListener('click', () => {
+  secondUser.classList.add('d-none');
+  addUserBtn.disabled = false;
+});
+
+// 日期选择
+dateBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    dateBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    selectedDate = btn.textContent.trim();
+    updateSelectedInfo();
+    checkEnable();
+    syncToModal();
+  });
+});
+
+// 票档选择
+ticketBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    ticketBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    
+    let priceText = btn.innerText.match(/\d+/)[0];
+    selectedPrice = parseInt(priceText);
+    let area = btn.innerText.replace(/[^\u4e00-\u9fa5]/g, '').trim();
+    
+    if(area.includes('内场')) selectedTicket = '内场 '+priceText+'元';
+    else if(area.includes('看台')) selectedTicket = '看台 '+priceText+'元';
+    else selectedTicket = '大屏观演区 '+priceText+'元';
+
+    updateSelectedInfo();
+    checkEnable();
+    syncToModal();
+  });
+});
+
+// 更新已选信息
+function updateSelectedInfo() {
+  if(selectedDate || selectedTicket) {
+    selectedInfo.classList.remove('d-none');
+  }
+  showDate.textContent = `日期：${selectedDate || '未选择'}`;
+  showTicket.textContent = `票价：${selectedTicket || '未选择'}`;
+  showTotal.textContent = `总价：${selectedPrice * (secondUser.classList.contains('d-none') ? 1 : 2)} 元`;
+}
+
+// 检查是否启用购买按钮
+function checkEnable() {
+  openModalBtn.disabled = !selectedDate || !selectedTicket;
+}
+
+// 同步到弹窗
+function syncToModal() {
+  if(selectedDate) {
+    for(let o of modalDate.options) {
+      if(selectedDate.includes(o.text.split('（')[0])) {
+        modalDate.selectedIndex = o.index;
+        break;
+      }
+    }
+  }
+  if(selectedTicket) {
+    for(let o of modalTicket.options) {
+      if(o.text === selectedTicket) {
+        modalTicket.selectedIndex = o.index;
+        break;
+      }
+    }
+  }
+}
+
+// 倒计时
+function pad(n) { return n<10 ? '0'+n : n; }
+function countDown() {
+  let end = new Date("2026-05-15 19:30:00").getTime();
+  let now = new Date().getTime();
+  let diff = end - now;
+  if(diff <= 0) {
+    document.getElementById("countdown").innerText = "演唱会已开始！";
+    return;
+  }
+  let d = Math.floor(diff / 86400000);
+  let h = Math.floor((diff % 86400000) / 3600000);
+  let m = Math.floor((diff % 3600000) / 60000);
+  let s = Math.floor((diff % 60000) / 1000);
+  document.getElementById("countdown").innerText = `距离开场：${pad(d)}天 ${pad(h)}时 ${pad(m)}分 ${pad(s)}秒`;
+}
+setInterval(countDown, 1000);
+countDown();
+
+// 表单验证 & 提交
+submitBtn.addEventListener('click', function() {
+  let phone = document.getElementById('phone');
+  let name1 = document.getElementById('name1');
+  let id1 = document.getElementById('id1');
+  let name2 = document.getElementById('name2');
+  let id2 = document.getElementById('id2');
+  let valid = true;
+
+  if(!/^1[3-9]\d{9}$/.test(phone.value)) {
+    phone.classList.add('is-invalid'); valid=false;
+  } else phone.classList.remove('is-invalid');
+
+  if(!name1.value.trim()) {
+    name1.classList.add('is-invalid'); valid=false;
+  } else name1.classList.remove('is-invalid');
+
+  if(!/^\d{18}$/.test(id1.value)) {
+    id1.classList.add('is-invalid'); valid=false;
+  } else id1.classList.remove('is-invalid');
+
+  if(!secondUser.classList.contains('d-none')) {
+    if(!name2.value.trim()) { name2.classList.add('is-invalid'); valid=false; }
+    else name2.classList.remove('is-invalid');
+    if(!/^\d{18}$/.test(id2.value)) { id2.classList.add('is-invalid'); valid=false; }
+    else id2.classList.remove('is-invalid');
+  }
+
+  if(valid) {
+    alert('订单提交成功！');
+    const modal = bootstrap.Modal.getInstance(document.getElementById('buyModal'));
+    modal.hide();
+    submitBtn.disabled = true;
+    setTimeout(() => submitBtn.disabled = false, 3000);
+  }
+});
+
+// 移动端导航点击自动关闭
+document.querySelectorAll('.nav-link').forEach(link => {
+  link.addEventListener('click', () => {
+    const collapse = bootstrap.Collapse.getInstance(document.getElementById('navMenu'));
+    if(collapse) collapse.hide();
+  });
+});
+
+// 回到顶部按钮显示/隐藏
+window.addEventListener('scroll', () => {
+  if(window.scrollY > 300) scrollTopBtn.style.display = 'block';
+  else scrollTopBtn.style.display = 'none';
+});
+</script>
+</body>
+</html>
